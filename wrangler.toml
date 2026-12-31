@@ -5,5 +5,5 @@ compatibility_date = "2026-12-31"
 [[d1_databases]]
 binding = "DB"
 database_name = "rafoof-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "83db13ed-b594-40cd-8434-ee9c8da233b0"
 migrations_dir = "migrations"
