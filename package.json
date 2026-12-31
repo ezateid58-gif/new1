@@ -1,0 +1,8 @@
+{
+  "name": "rafoof-library",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo Static site ready"
+  }
+}
