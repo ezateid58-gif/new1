@@ -225,30 +225,20 @@ async function route(request, env) {
     if (password.length < 8 || password.length > 128) {
       return json({ error: "كلمة المرور يجب أن تكون بين 8 و128 حرفًا" }, 400);
     }
-    if (!env.RESEND_API_KEY || !env.EMAIL_FROM) {
-      return json({ error: "تأكيد البريد يحتاج إعداد خدمة البريد في لوحة Cloudflare." }, 503);
-    }
-
     let result;
     try {
       result = await db.prepare(`
         INSERT INTO users (name, email, password_hash, email_verified)
-        VALUES (?1, ?2, ?3, 0)
+        VALUES (?1, ?2, ?3, 1)
       `).bind(name, email, await hashPassword(password)).run();
     } catch (error) {
       if (String(error?.message || "").includes("UNIQUE")) {
-        return json({ error: "هذا البريد مسجل بالفعل. إذا لم تصلك رسالة التأكيد، استخدمي إعادة الإرسال." }, 409);
+        return json({ error: "هذا البريد مسجل بالفعل. سجّلي الدخول بالحساب الموجود." }, 409);
       }
       throw error;
     }
-    const user = { id: result.meta.last_row_id, name, email };
-    try {
-      await sendVerificationEmail(request, user, env, db);
-    } catch (error) {
-      console.error("Verification email could not be sent", error);
-      return json({ error: "تم إنشاء الحساب، لكن تعذر إرسال رسالة التأكيد. تحققي من إعداد البريد ثم أعيدي الإرسال." }, 503);
-    }
-    return json({ ok: true, verification_required: true }, 201);
+    const cookie = await createSession(result.meta.last_row_id, request, db);
+    return json({ ok: true }, 201, { "Set-Cookie": cookie });
   }
 
   if (path === "/api/auth/resend-verification" && method === "POST") {
@@ -313,14 +303,11 @@ async function route(request, env) {
       return json({ error: "البريد الإلكتروني أو كلمة المرور غير صحيحة" }, 401);
     }
     const user = await db.prepare(`
-      SELECT id, name, email, password_hash, email_verified
+      SELECT id, name, email, password_hash
       FROM users WHERE email = ?1 LIMIT 1
     `).bind(email).first();
     if (!user || !(await passwordMatches(password, user.password_hash))) {
       return json({ error: "البريد الإلكتروني أو كلمة المرور غير صحيحة" }, 401);
-    }
-    if (!user.email_verified) {
-      return json({ error: "أكّدي بريدك الإلكتروني أولًا، أو أعيدي إرسال رابط التأكيد.", code: "EMAIL_NOT_VERIFIED" }, 403);
     }
     const cookie = await createSession(user.id, request, db);
     return json({ ok: true, name: user.name }, 200, { "Set-Cookie": cookie });
