@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://rafoof-1zj.pages.dev/sitemap.xml

@@ -166,6 +166,17 @@ kbd { display: inline-grid; place-items: center; width: 19px; height: 21px; bord
 .footer-brand { font-size: 23px; }
 .footer-brand .brand-icon { transform: scale(.85); }
 .site-footer p, .footer-copy { color: #96938a; font-size: 10px; }
+.footer-links { display:flex; flex-wrap:wrap; gap:15px; }
+.footer-links a { color:#77766f; font-size:10px; text-decoration:none; }
+.footer-links a:hover { color:var(--olive-dark); text-decoration:underline; }
+.legal-page { width:min(820px,calc(100% - 40px)); margin:0 auto; padding:36px 0 70px; line-height:2; }
+.legal-page > .brand { display:flex; width:max-content; margin-bottom:44px; }
+.legal-page h1 { margin:8px 0 0; font-family:var(--serif); font-size:clamp(38px,7vw,58px); line-height:1.2; }
+.legal-page h2 { margin:30px 0 6px; font-family:var(--serif); font-size:25px; }
+.legal-page p,.legal-page li { color:#6f6e66; font-size:13px; }
+.legal-updated { margin-top:5px; color:var(--muted) !important; font-size:11px !important; }
+.legal-page a:not(.brand):not(.button) { color:var(--olive-dark); }
+.legal-back { margin-top:24px; }
 
 .reader-dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #f7f5ef; color: var(--ink); }
 .reader-dialog::backdrop { background: rgba(27,29,25,.72); backdrop-filter: blur(5px); }
@@ -220,6 +231,7 @@ body.dark .book-card-bottom { border-color: #3a3d34; }
 body.dark .continue-card { border-color: #3a3d34; background: #252820; }
 body.dark .site-footer { border-color: #3a3d34; background: #22251e; }
 body.dark .site-footer p, body.dark .footer-copy { color: #aaa99e; }
+body.dark .legal-page p, body.dark .legal-page li { color:#b3b0a5; }
 body.dark .category-chip { color: #b4b2a7; }
 body.dark .category-chip.selected { border-color: #535a44; background: #333a2a; color: #d1d9ba; }
 
@@ -287,7 +299,8 @@ body.dark .category-chip.selected { border-color: #535a44; background: #333a2a; 
   .site-footer { min-height: 100px; flex-wrap: wrap; gap: 0 10px; padding: 19px; }
   .footer-brand { font-size: 21px; }
   .site-footer p { margin-right: auto; }
-  .footer-copy { width: 100%; }
+  .footer-copy, .footer-links { width: 100%; }
+  .footer-links { justify-content:flex-start; }
   .reader-topbar { height: 62px; grid-template-columns: 35px 1fr auto; gap: 9px; padding: 0 13px; }
   .reader-layout { grid-template-columns: 1fr; min-height: calc(100vh - 62px); }
   .reader-toc { position: relative; top: auto; height: auto; padding: 14px 15px 11px; border-left: 0; border-bottom: 1px solid #e6e2d9; }

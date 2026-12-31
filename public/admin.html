@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>إدارة رفوف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <main class="admin-page">
+    <header class="admin-header">
+      <a class="brand" href="/"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>رَفوف</span></a>
+      <a class="text-link" href="/">العودة للموقع</a>
+    </header>
+    <section class="admin-login" id="adminLogin">
+      <span class="section-kicker">لوحة خاصة</span>
+      <h1>إدارة المكتبة</h1>
+      <p>أدخلي مفتاح الإدارة الذي أعددته في Cloudflare. المفتاح يُحفظ في الذاكرة لهذه الصفحة فقط.</p>
+      <form id="adminLoginForm">
+        <label for="adminToken">مفتاح الإدارة</label>
+        <input id="adminToken" type="password" autocomplete="off" required>
+        <button class="button button-dark" type="submit">دخول <span aria-hidden="true">←</span></button>
+      </form>
+      <p class="admin-notice" id="adminLoginMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section class="admin-dashboard" id="adminDashboard" hidden>
+      <div class="admin-title-row">
+        <div><span class="section-kicker">المحتوى والرسائل</span><h1>لوحة رفوف</h1></div>
+        <button class="admin-secondary" id="adminLogout" type="button">إنهاء الجلسة</button>
+      </div>
+      <p class="admin-notice" id="adminMessage" role="status" aria-live="polite"></p>
+      <div class="admin-columns">
+        <section class="admin-panel">
+          <div class="admin-panel-heading"><h2>الكتب</h2><button class="admin-secondary" id="refreshBooks" type="button">تحديث</button></div>
+          <p>أضيفي كتابًا أو الصقي بياناته بصيغة JSON. الإخفاء لا يحذف الكتاب نهائيًا.</p>
+          <form id="bookForm">
+            <label for="bookJson">بيانات الكتاب (JSON)</label>
+            <textarea id="bookJson" rows="16" spellcheck="false" required></textarea>
+            <div class="admin-actions">
+              <button class="button button-dark" type="submit">حفظ الكتاب</button>
+              <button class="admin-secondary" id="clearBookForm" type="button">كتاب جديد</button>
+            </div>
+          </form>
+          <div id="bookList" class="admin-list"></div>
+        </section>
+        <section class="admin-panel">
+          <div class="admin-panel-heading"><h2>رسائل التواصل</h2><button class="admin-secondary" id="refreshMessages" type="button">تحديث</button></div>
+          <p>آخر 100 رسالة محفوظة. يمكنك تمييز الرسالة مقروءة أو جديدة.</p>
+          <div id="messageList" class="admin-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>

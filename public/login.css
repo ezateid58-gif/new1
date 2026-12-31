@@ -38,6 +38,8 @@ form input:focus { border-color:#aeb79a; box-shadow:0 0 0 3px rgba(101,112,79,.0
 .remember { display:flex !important; grid-template-columns:none; align-items:center; gap:6px; color:#8d8b82; font-size:10px; }
 .remember input { width:14px; height:14px; accent-color:var(--olive); }
 .text-button { border:0; background:none; color:var(--olive); font-size:10px; cursor:pointer; }
+.text-link { color:var(--olive-dark); font-size:10px; text-decoration:none; }
+.text-link:hover { text-decoration:underline; }
 .form-message { min-height:17px; margin:-4px 0 -6px; color:#a84d42; font-size:10px; }
 .form-message.success { color:#536444; }
 .resend-button { justify-self:start; margin-top:-7px; padding:0; border:0; background:none; color:var(--olive-dark); font-size:10px; font-weight:700; cursor:pointer; }
