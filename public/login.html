@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول — رفوف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-art" aria-label="مكتبة رفوف">
+      <a class="brand" href="/" aria-label="العودة إلى المكتبة">
+        <span class="brand-icon"><i></i><i></i><i></i></span>
+        <span>رَفوف</span>
+      </a>
+      <div class="quote">
+        <span>«</span>
+        <p>الكتب أبواب هادئة، تدخل منها إلى عوالم أكبر منك.</p>
+      </div>
+      <div class="art-shelf" aria-hidden="true">
+        <div class="art-book art-book-one"><b>خواطر</b></div>
+        <div class="art-book art-book-two"><b>تأملات<br>الصباح</b></div>
+        <div class="art-book art-book-three"><b>رحلة<br>إلى البحر</b></div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <a class="back-link" href="/">← العودة للمكتبة</a>
+      <div class="auth-card">
+        <span class="auth-kicker">مرحبًا بعودتك</span>
+        <h1 id="authTitle">تسجيل الدخول</h1>
+        <p id="authDescription">ادخل إلى مكتبتك وتابع رحلتك القرائية.</p>
+
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab active" id="loginTab" type="button" role="tab">دخول</button>
+          <button class="auth-tab" id="registerTab" type="button" role="tab">حساب جديد</button>
+        </div>
+
+        <form id="authForm">
+          <label id="nameField" hidden>
+            الاسم الكامل
+            <input id="nameInput" type="text" autocomplete="name" placeholder="مثال: سارة أحمد">
+          </label>
+          <label>
+            البريد الإلكتروني
+            <input id="emailInput" type="email" autocomplete="email" required placeholder="name@example.com">
+          </label>
+          <label>
+            كلمة المرور
+            <span class="password-wrap">
+              <input id="passwordInput" type="password" autocomplete="current-password" required minlength="8" placeholder="••••••••">
+              <button id="showPassword" type="button" aria-label="إظهار كلمة المرور">إظهار</button>
+            </span>
+          </label>
+          <div class="form-options" id="loginOptions">
+            <label class="remember"><input type="checkbox"> تذكّرني</label>
+          </div>
+          <p class="form-message" id="formMessage" role="alert"></p>
+          <button class="resend-button" id="resendButton" type="button" hidden>إعادة إرسال رسالة التأكيد</button>
+          <button class="auth-submit" id="authSubmit" type="submit">دخول <span>←</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>
