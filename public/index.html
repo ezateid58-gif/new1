@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="رفوف مكتبة عربية للعثور على الكتب وقراءتها أونلاين.">
+<title>رفوف — مكتبتك في كل وقت</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>رَفوف</span></a>
+<nav class="main-nav"><a class="nav-link active" href="#home">الرئيسية</a><a class="nav-link" href="/quran">القرآن الكريم</a><a class="nav-link" href="/hadith">الأحاديث</a><a class="nav-link" href="#library">المكتبة</a><a class="nav-link" href="#contact">تواصل معنا</a></nav>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-copy"><span class="overline">مساحتك الهادئة للقراءة</span><h1>كل حكاية تبدأ من <em>رفّ.</em></h1><p>اكتشف عوالم جديدة واقرأ في أي وقت ومن أي مكان.</p><div class="hero-actions"><a class="button button-dark" href="#library">استكشف الكتب</a></div></div><div class="hero-art"><div class="book-stack"><div class="hero-book book-one"><span class="cover-title">ما وراء<br>النافذة</span></div><div class="hero-book book-two"><span class="cover-title">ضوء<br>الصباح</span></div><div class="hero-book book-three"><span class="cover-title">طريق<br>إلى البحر</span></div></div></div></section>
+<section class="library-section content-width" id="library"><div class="section-heading"><div><span class="section-kicker">اختيرت لك بعناية</span><h2>رفوف المكتبة</h2></div></div><div class="filter-row"><div class="categories" id="categories"></div><span class="book-count" id="bookCount"></span></div><div class="book-grid" id="bookGrid"></div></section>
+<section class="contact-section" id="contact"><div class="contact-inner"><div class="contact-copy"><h2>رسالتك تصل إلينا.</h2></div><form class="contact-form" id="contactForm" method="POST" action="/api/contact"><div class="contact-fields"><label>الاسم<input name="name" required></label><label>البريد الإلكتروني<input name="email" type="email" required></label></div><label>موضوع الرسالة<select name="topic" required><option value="اقتراح كتاب">اقتراح كتاب</option><option value="استفسار">استفسار</option><option value="مشكلة تقنية">مشكلة تقنية</option><option value="أخرى">أخرى</option></select></label><label>رسالتك<textarea name="message" required></textarea></label><button class="contact-submit" type="submit">إرسال الرسالة</button></form></div></section>
+</main>
+<footer class="site-footer"><a class="brand" href="#">رَفوف</a><nav class="footer-links"><a href="/quran">القرآن الكريم</a><a href="/hadith">الأحاديث</a><a href="/privacy">الخصوصية</a><a href="/terms">الشروط</a></nav></footer>
+<dialog class="reader-dialog" id="readerDialog"><div class="reader-shell"><header class="reader-topbar"><button id="closeReader" type="button">×</button><div class="reader-book-title"><span id="readerBookTitle"></span><small id="readerChapterTitle"></small></div></header><div class="reader-layout"><aside class="reader-toc"><div id="chapterList"></div></aside><article class="reader-page"><h1 id="pageTitle"></h1><div class="reader-content" id="readerContent"></div></article></div></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
