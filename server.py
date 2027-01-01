@@ -25,6 +25,14 @@ def db():
     return connection
 
 
+def load_catalog():
+    catalog_path = PUBLIC_DIR / "books.json"
+    if not catalog_path.exists():
+        return []
+    import json
+    return json.loads(catalog_path.read_text(encoding="utf-8"))
+
+
 def initialize_database():
     connection = db()
     connection.executescript(
@@ -361,30 +369,18 @@ def current_user():
 
 @app.route("/api/books")
 def get_books():
-    connection = db()
-    rows = connection.execute(
-        "SELECT * FROM books ORDER BY rowid"
-    ).fetchall()
     result = []
-    for row in rows:
-        book = serialize_book(row)
-        chapter_count = connection.execute(
-            "SELECT COUNT(*) FROM chapters WHERE book_id = ?", (row["id"],)
-        ).fetchone()[0]
-        book["chapter_count"] = chapter_count
-        result.append(book)
-    connection.close()
+    for book in load_catalog():
+        result.append({**book, "chapter_count": len(book.get("chapters", []))})
     return jsonify(result)
 
 
 @app.route("/api/books/<book_id>")
 def get_book(book_id):
-    connection = db()
-    row = connection.execute("SELECT * FROM books WHERE id = ?", (book_id,)).fetchone()
-    connection.close()
-    if row is None:
+    book = next((item for item in load_catalog() if item["id"] == book_id), None)
+    if book is None:
         return jsonify({"error": "Book not found"}), 404
-    return jsonify(serialize_book(row, include_chapters=True))
+    return jsonify(book)
 
 
 @app.route("/api/preferences")

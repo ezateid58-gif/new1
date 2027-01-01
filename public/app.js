@@ -20,6 +20,12 @@ function escapeHtml(value) {
   })[character]);
 }
 
+function sourceLink(book) {
+  const sourceUrl = book.source_url;
+  if (typeof sourceUrl !== "string" || !sourceUrl.startsWith("https://ar.wikisource.org/wiki/")) return "";
+  return `<a class="source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">مصدر النص · ويكي مصدر</a>`;
+}
+
 async function api(path, options) {
   const response = await fetch(path, {
     headers: { "Content-Type": "application/json" },
@@ -127,6 +133,7 @@ function bookCard(book) {
       <div class="book-details">
         <div class="book-byline"><h3>${escapeHtml(book.title)}</h3><span>${escapeHtml(book.author)}</span></div>
         <p>${escapeHtml(book.description)}</p>
+        ${sourceLink(book)}
         <div class="book-card-bottom">
           <span class="chapter-count">${book.chapter_count || 0} فصول <i>·</i> قراءة قصيرة</span>
           <button class="read-button" type="button" data-read="${escapeHtml(book.id)}">${savedProgress ? "أكمل القراءة" : "اقرأ الآن"} <span aria-hidden="true">←</span></button>
@@ -190,7 +197,8 @@ async function updateReader() {
   document.querySelector("#readerChapterTitle").textContent = book.author;
   document.querySelector("#pageMeta").textContent = `${book.category}  /  ${book.author}`;
   document.querySelector("#pageTitle").textContent = chapter.title;
-  document.querySelector("#readerContent").innerHTML = chapter.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("");
+  const source = sourceLink(book);
+  document.querySelector("#readerContent").innerHTML = `${chapter.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}${source ? `<p class="reader-source">${source}</p>` : ""}`;
   document.querySelector("#readerContent").style.fontSize = `${state.fontSize}px`;
   document.querySelector("#chapterList").innerHTML = book.chapters.map((item, index) => `
     <button class="toc-item ${index === state.currentChapter ? "current" : ""}" type="button" data-chapter="${index}"><span>${String(index + 1).padStart(2, "0")}</span>${escapeHtml(item.title)}</button>
