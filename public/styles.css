@@ -135,6 +135,7 @@ kbd { display: inline-grid; place-items: center; width: 19px; height: 21px; bord
 .book-byline h3 { overflow: hidden; margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .book-byline > span { flex-shrink: 0; color: #9a988f; font-size: 9px; }
 .book-details > p { display: -webkit-box; min-height: 42px; overflow: hidden; margin: 7px 0 12px; color: #89877e; font-size: 10px; line-height: 1.9; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.source-link { display: inline-block; margin-bottom: 10px; color: var(--olive-dark); font-size: 9px; text-decoration: underline; text-underline-offset: 2px; }
 .book-card-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 11px; border-top: 1px solid #ece9e1; }
 .chapter-count { color: #a09d93; font-size: 9px; }
 .chapter-count i { margin: 0 5px; font-style: normal; }
@@ -161,6 +162,22 @@ kbd { display: inline-grid; place-items: center; width: 19px; height: 21px; bord
 .continue-progress { width: min(280px, 80%); height: 3px; overflow: hidden; margin-top: 6px; border-radius: 3px; background: #eeece4; }
 .continue-progress i { display: block; height: 100%; background: #7e896d; }
 .continue-arrow { margin: 0 12px; color: var(--olive); font-size: 20px; }
+
+.islamic-section { padding-top: 68px; padding-bottom: 78px; }
+.article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.article-card { min-height: 220px; display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.article-kicker { color: var(--olive); font-size: 9px; font-weight: 700; }
+.article-card h3 { margin: 9px 0 8px; font-family: var(--serif); font-size: 21px; line-height: 1.45; }
+.article-card p { margin: 0 0 18px; color: var(--muted); font-size: 11px; line-height: 2; }
+.article-link { margin-top: auto; color: var(--olive-dark); font-size: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.islamic-section { padding-top: 68px; padding-bottom: 78px; }
+.article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.article-card { min-height: 220px; display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.article-kicker { color: var(--olive); font-size: 9px; font-weight: 700; }
+.article-card h3 { margin: 9px 0 8px; font-family: var(--serif); font-size: 21px; line-height: 1.45; }
+.article-card p { margin: 0 0 18px; color: var(--muted); font-size: 11px; line-height: 2; }
+.article-link { margin-top: auto; color: var(--olive-dark); font-size: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 .site-footer { min-height: 110px; display: flex; align-items: center; justify-content: space-between; padding: 20px max(calc((100vw - 1120px) / 2), 32px); border-top: 1px solid var(--line); background: #f2f0e9; }
 .footer-brand { font-size: 23px; }
@@ -203,7 +220,9 @@ kbd { display: inline-grid; place-items: center; width: 19px; height: 21px; bord
 .page-meta { color: #899077; font-size: 10px; }
 .reader-page h1 { margin: 14px 0 29px; font-family: var(--serif); font-size: 42px; }
 .reader-content { min-height: 310px; color: #424139; font-family: var(--serif); font-size: 19px; line-height: 2.2; }
-.reader-content p { margin: 0 0 22px; }
+.reader-content p { margin: 0 0 22px; white-space: pre-line; }
+.reader-content .reader-source { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-family: inherit; font-size: 12px; line-height: 1.6; }
+.reader-source .source-link { font-size: 12px; }
 .chapter-navigation { display: flex; align-items: center; justify-content: space-between; margin-top: 30px; padding-top: 19px; border-top: 1px solid #e4e0d6; color: #9a978e; font-size: 10px; }
 .chapter-navigation button { border: 0; background: none; color: var(--olive-dark); font-size: 10px; font-weight: 700; cursor: pointer; }
 .chapter-navigation button:disabled { color: #bab8ae; cursor: default; }
@@ -234,6 +253,19 @@ body.dark .site-footer p, body.dark .footer-copy { color: #aaa99e; }
 body.dark .legal-page p, body.dark .legal-page li { color:#b3b0a5; }
 body.dark .category-chip { color: #b4b2a7; }
 body.dark .category-chip.selected { border-color: #535a44; background: #333a2a; color: #d1d9ba; }
+
+@media (max-width: 900px) {
+  .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .article-grid { grid-template-columns: 1fr; }
+  .islamic-section { padding-top: 54px; padding-bottom: 65px; }
+}
+
+@media (max-width: 900px) {
+  .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (min-width: 1200px) {
   .hero { grid-template-columns: 1fr 1fr; }
@@ -349,6 +381,7 @@ body.dark .contact-form input, body.dark .contact-form select, body.dark .contac
 
 @media (max-width: 640px) {
   .contact-section { padding: 52px 18px; }
+  .article-grid { grid-template-columns: 1fr; }
   .contact-inner { grid-template-columns: 1fr; gap: 24px; }
   .contact-copy { padding: 0; }
   .contact-copy h2 { font-size: 42px; }

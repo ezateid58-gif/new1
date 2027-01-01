@@ -243,8 +243,22 @@ def submit_contact():
     return jsonify({"ok": True}), 201
 
 
+@app.route("/quran")
+def quran_page():
+    return send_from_directory(PUBLIC_DIR, "quran.html")
+
+
+@app.route("/hadith")
+def hadith_page():
+    return send_from_directory(PUBLIC_DIR, "hadith.html")
+
+
 @app.route("/<path:filename>")
 def static_file(filename):
+    if filename == "quran":
+        return send_from_directory(PUBLIC_DIR, "quran.html")
+    if filename == "hadith":
+        return send_from_directory(PUBLIC_DIR, "hadith.html")
     return send_from_directory(PUBLIC_DIR, filename)
 
 
@@ -262,7 +276,7 @@ def set_security_headers(response):
         "Content-Security-Policy",
         "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' "
         "https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; "
-        "img-src 'self' data:; connect-src 'self' https://api.alquran.cloud; form-action 'self'; base-uri 'self'; "
+        "img-src 'self' data:; connect-src 'self' https://api.alquran.cloud https://cdn.jsdelivr.net; form-action 'self'; base-uri 'self'; "
         "object-src 'none'; frame-ancestors 'none'",
     )
     if app.config["SESSION_COOKIE_SECURE"]:
