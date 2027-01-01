@@ -25,10 +25,8 @@
       <span>رَفوف</span>
     </a>
     <nav class="main-nav" aria-label="القائمة الرئيسية">
-      <a class="nav-link" href="#home">الرئيسية</a>
+      <a class="nav-link active" href="#home">الرئيسية</a>
       <a class="nav-link" href="/quran">القرآن الكريم</a>
-      <a href="/quran">القرآن الكريم</a>
-      <a class="nav-link active" href="/quran">القرآن الكريم</a>
       <a class="nav-link" href="#library">المكتبة</a>
       <a class="nav-link" href="#continueSection">أكمل قراءتك</a>
       <a class="nav-link" href="#contact">تواصل معنا</a>
@@ -37,3 +35,149 @@
       <label class="header-search" aria-label="البحث عن كتاب">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
         <input id="searchInput" type="search" placeholder="ابحث عن كتاب أو كاتب">
+        <kbd>/</kbd>
+      </label>
+      <button class="round-button" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.4 8.4 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      </button>
+      <a class="account-button" id="accountButton" href="/login" aria-label="تسجيل الدخول">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 2.8-6 7-6s6.5 2 7 6"/></svg>
+        <span>دخول</span>
+      </a>
+      <button class="mobile-search round-button" id="mobileSearch" type="button" aria-label="بحث">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="overline"><span class="overline-dot"></span> مساحتك الهادئة للقراءة</span>
+        <h1>كل حكاية<br>تبدأ من <em>رفّ.</em></h1>
+        <p>اكتشف عوالم جديدة، واقرأ في أي وقت ومن أي مكان. مكتبتك العربية الصغيرة تكبر معك صفحةً بعد صفحة.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#library">استكشف الكتب <span aria-hidden="true">←</span></a>
+          <span class="hero-note">قراءة مجانية · بدون تسجيل</span>
+        </div>
+        <div class="reader-count">
+          <div class="reader-avatars" aria-hidden="true"><span>ق</span><span>م</span><span>ن</span></div>
+          <span>رفيقك في لحظات القراءة الهادئة</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="كتب على رف">
+        <div class="sun-shape"></div>
+        <div class="art-caption"><span>اقرأ على مهل</span><i></i><span>حكايات مختارة</span></div>
+        <div class="book-stack">
+          <div class="hero-book book-one"><span class="cover-kicker">حكايات قصيرة</span><span class="cover-title">ما وراء<br>النافذة</span><span class="cover-mark">رَفوف</span></div>
+          <div class="hero-book book-two"><span class="cover-kicker">تأملات</span><span class="cover-title">ضوء<br>الصباح</span><span class="cover-mark">رَفوف</span></div>
+          <div class="hero-book book-three"><span class="cover-kicker">رحلة</span><span class="cover-title">طريق<br>إلى البحر</span><span class="cover-mark">رَفوف</span></div>
+          <div class="book-shadow"></div>
+        </div>
+        <div class="floating-note"><span class="note-star">✳</span><span>ابدأ من<br><b>صفحتك التالية</b></span></div>
+      </div>
+    </section>
+
+    <section class="continue-section content-width" id="continueSection" hidden>
+      <div class="section-heading compact-heading">
+        <div><span class="section-kicker">مكانك محفوظ</span><h2>أكمل من حيث توقفت</h2></div>
+      </div>
+      <div id="continueCard"></div>
+    </section>
+
+    <section class="library-section content-width" id="library">
+      <div class="section-heading">
+        <div><span class="section-kicker">اختيرت لك بعناية</span><h2>رفوف المكتبة</h2></div>
+        <a class="all-books" href="#bookGrid">كل الكتب <span aria-hidden="true">←</span></a>
+      </div>
+      <div class="filter-row">
+        <div class="categories" id="categories" aria-label="تصنيف الكتب"></div>
+        <span class="book-count" id="bookCount"></span>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span aria-hidden="true">⌕</span>
+        <h3>لم نعثر على كتاب بهذا الاسم</h3>
+        <p>جرّب البحث بكلمة أخرى أو اختر تصنيفًا مختلفًا.</p>
+        <button class="text-button" id="clearFilters" type="button">عرض كل الكتب</button>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="contact-copy">
+        <span class="section-kicker">نحب أن نسمع منك</span>
+        <h2>رسالتك<br><em>تصل إلينا.</em></h2>
+        <p>اقتراح، سؤال، أو حتى كتاب تتمنى أن تراه على رفوفنا — اكتب لنا، وسنقرأ رسالتك بعناية.</p>
+        <span class="contact-note"><i></i> نرد عادةً خلال يومي عمل</span>
+      </div>
+      <form class="contact-form" id="contactForm" name="contact" method="POST" action="/api/contact">
+        <p class="form-honeypot" aria-hidden="true">
+          <label>اتركي هذا الحقل فارغًا<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+        </p>
+        <div class="contact-fields">
+          <label>الاسم<input name="name" type="text" autocomplete="name" required maxlength="100" placeholder="اسمك"></label>
+          <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></label>
+        </div>
+        <label>موضوع الرسالة
+          <select name="topic" required>
+            <option value="" selected disabled>اختاري موضوعًا</option>
+            <option value="اقتراح كتاب">اقتراح كتاب</option>
+            <option value="استفسار">استفسار</option>
+            <option value="مشكلة تقنية">مشكلة تقنية</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </label>
+        <label>رسالتك<textarea name="message" rows="5" required minlength="10" maxlength="3000" placeholder="اكتبي رسالتك هنا..."></textarea></label>
+        <button class="contact-submit" type="submit">إرسال الرسالة <span aria-hidden="true">←</span></button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>رَفوف</span></a>
+    <p>مساحة صغيرة، لعوالم لا تنتهي.</p>
+    <span class="footer-copy">© 2026 رفوف · نصوص أصلية للقراءة</span>
+    <nav class="footer-links" aria-label="روابط قانونية وإدارية">
+      <a href="/quran">القرآن الكريم</a>
+      <a href="/privacy">الخصوصية</a>
+      <a href="/terms">الشروط</a>
+      <a href="/admin">إدارة المكتبة</a>
+    </nav>
+  </footer>
+
+  <dialog class="reader-dialog" id="readerDialog" aria-label="قارئ الكتب">
+    <div class="reader-shell">
+      <header class="reader-topbar">
+        <button class="reader-close" id="closeReader" type="button" aria-label="إغلاق القارئ">×</button>
+        <div class="reader-book-title"><span id="readerBookTitle"></span><small id="readerChapterTitle"></small></div>
+        <div class="reader-tools">
+          <button class="reader-tool" id="fontDown" type="button" aria-label="تصغير الخط">أ−</button>
+          <button class="reader-tool" id="fontUp" type="button" aria-label="تكبير الخط">أ+</button>
+          <button class="reader-tool" id="readerTheme" type="button" aria-label="تغيير لون القراءة">◐</button>
+        </div>
+      </header>
+      <div class="reader-layout">
+        <aside class="reader-toc">
+          <span class="toc-label">فصول الكتاب</span>
+          <div id="chapterList"></div>
+          <div class="reading-progress"><span>تقدمك في القراءة</span><div class="progress-track"><i id="progressBar"></i></div><b id="progressText">0%</b></div>
+        </aside>
+        <article class="reader-page" id="readerPage">
+          <div class="page-meta" id="pageMeta"></div>
+          <h1 id="pageTitle"></h1>
+          <div class="reader-content" id="readerContent"></div>
+          <div class="chapter-navigation">
+            <button id="previousChapter" type="button">الفصل السابق</button>
+            <span id="chapterPosition"></span>
+            <button id="nextChapter" type="button">الفصل التالي <span aria-hidden="true">←</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
