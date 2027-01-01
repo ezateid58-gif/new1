@@ -4,6 +4,7 @@ const surahTitle = document.querySelector("#surahTitle");
 const quranMeta = document.querySelector("#quranMeta");
 const ayahList = document.querySelector("#ayahList");
 const tafsirSelect = document.querySelector("#tafsirSelect");
+const bismillah = document.querySelector("#bismillah");
 
 let surahs = [];
 let currentSurah = null;
@@ -47,6 +48,7 @@ async function loadSurah(surahNumber) {
   ayahList.innerHTML = '<div class="quran-loading">جارٍ تحميل السورة والتفسير…</div>';
   surahTitle.textContent = "جارٍ التحميل…";
   quranMeta.textContent = "";
+  bismillah.hidden = true;
 
   try {
     const [quran, tafsir] = await Promise.all([
@@ -57,13 +59,28 @@ async function loadSurah(surahNumber) {
 
     surahTitle.textContent = quran.name;
     quranMeta.textContent = `${quran.revelationType === "Meccan" ? "مكية" : "مدنية"} · ${quran.numberOfAyahs} آية · ${escapeHtml(tafsir.edition.name)}`;
+    bismillah.hidden = quran.number !== 1 && quran.number !== 9;
 
     ayahList.innerHTML = quran.ayahs.map((ayah, index) => {
       const explanation = tafsir.ayahs[index]?.text?.trim();
+      let ayahText = ayah.text.trim();
+      if (quran.number !== 1 && quran.number !== 9 && index === 0) {
+        const lines = ayahText.split(/\n/);
+        if (lines.length > 1) {
+          const normalized = lines[0].normalize("NFKC")
+            .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+            .replace(/[إأآٱ]/g, "ا")
+            .replace(/ـ/g, "")
+            .replace(/\s+/g, "");
+          if (normalized.includes("بسماللهالرحمنالرحيم")) {
+            ayahText = lines.slice(1).join("\n").trim();
+          }
+        }
+      }
       return `
         <section class="ayah-row" id="ayah-${ayah.numberInSurah}">
           <div class="ayah-text">
-            <span>${escapeHtml(ayah.text.trim())}</span>
+            <span>${escapeHtml(ayahText)}</span>
             <b aria-label="رقم الآية">${ayah.numberInSurah}</b>
           </div>
           ${explanation ? `<div class="ayah-tafsir"><span>التفسير</span><p>${escapeHtml(explanation)}</p></div>` : ""}
