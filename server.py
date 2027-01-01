@@ -262,7 +262,7 @@ def set_security_headers(response):
         "Content-Security-Policy",
         "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' "
         "https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; "
-        "img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; "
+        "img-src 'self' data:; connect-src 'self' https://api.alquran.cloud; form-action 'self'; base-uri 'self'; "
         "object-src 'none'; frame-ancestors 'none'",
     )
     if app.config["SESSION_COOKIE_SECURE"]:
