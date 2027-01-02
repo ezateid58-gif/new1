@@ -188,7 +188,7 @@ function bookCard(book) {
         <span class="cover-category">${escapeHtml(book.category)}</span>
         <h3>${escapeHtml(book.title)}</h3>
         <span class="cover-author">${escapeHtml(book.author)}</span>
-        <span class="cover-brand">رَفوف</span>
+        <span class="cover-brand">بَسملة</span>
         ${book.label ? `<span class="cover-label">${escapeHtml(book.label)}</span>` : ""}
       </div>
       <div class="book-details">
@@ -277,7 +277,7 @@ function renderContinueCard() {
     section.hidden = false;
     document.querySelector("#continueCard").innerHTML = `
       <button class="continue-card" type="button" data-read="${escapeHtml(book.id)}">
-        <span class="continue-cover cover-${escapeHtml(book.tone)}"><b>${escapeHtml(book.title)}</b><small>رَفوف</small></span>
+        <span class="continue-cover cover-${escapeHtml(book.tone)}"><b>${escapeHtml(book.title)}</b><small>بَسملة</small></span>
         <span class="continue-info"><small>تابع القراءة</small><strong>${escapeHtml(book.title)}</strong><span>${escapeHtml(chapter.title)} · الفصل ${safeIndex + 1} من ${bookDetail.chapters.length}</span><span class="continue-progress"><i style="width:${Math.round(((safeIndex + 1) / bookDetail.chapters.length) * 100)}%"></i></span></span>
         <span class="continue-arrow" aria-hidden="true">←</span>
       </button>`;

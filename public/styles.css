@@ -33,10 +33,7 @@ a { color: inherit; }
   backdrop-filter: blur(16px);
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 28px; font-weight: 700; }
-.brand-icon { position: relative; display: inline-flex; align-items: flex-end; justify-content: center; gap: 2px; width: 30px; height: 26px; padding-bottom: 4px; }
-.brand-icon i { display: block; width: 7px; height: 17px; border: 1.5px solid var(--olive); border-radius: 2px 2px 1px 1px; transform: skewY(-8deg); }
-.brand-icon i:nth-child(2) { height: 21px; transform: skewY(0); background: #e8e7d8; }
-.brand-icon i:nth-child(3) { transform: skewY(8deg); }
+.brand-icon { display: block; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px; object-fit: contain; }
 .main-nav { display: flex; align-items: center; gap: 30px; height: 100%; }
 .nav-link { position: relative; display: inline-flex; align-items: center; height: 100%; color: #77766f; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .2s; }
 .nav-link:hover, .nav-link.active { color: var(--olive-dark); }
@@ -173,7 +170,7 @@ kbd { display: inline-grid; place-items: center; width: 19px; height: 21px; bord
 
 .site-footer { min-height: 110px; display: flex; align-items: center; justify-content: space-between; padding: 20px max(calc((100vw - 1120px) / 2), 32px); border-top: 1px solid var(--line); background: #f2f0e9; }
 .footer-brand { font-size: 23px; }
-.footer-brand .brand-icon { transform: scale(.85); }
+.footer-brand .brand-icon { width: 28px; height: 28px; flex-basis: 28px; }
 .site-footer p, .footer-copy { color: #96938a; font-size: 10px; }
 .footer-links { display:flex; flex-wrap:wrap; gap:15px; }
 .footer-links a { color:#77766f; font-size:10px; text-decoration:none; }
@@ -364,7 +361,7 @@ body.dark .reader-tool, body.dark .reader-close { border-color: #4a4e42; color: 
   .main-nav { gap: 14px; }
   .nav-link { font-size: 11px; }
   .brand { gap: 6px; font-size: 21px; }
-  .brand-icon { transform: scale(.85); }
+  .brand-icon { width: 28px; height: 28px; flex-basis: 28px; }
   .book-cover { height: 185px; }
   .cover-category { font-size: 8px; }
 }

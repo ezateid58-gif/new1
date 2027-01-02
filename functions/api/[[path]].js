@@ -153,9 +153,9 @@ async function sendVerificationEmail(request, user, env, db) {
     body: JSON.stringify({
       from: env.EMAIL_FROM,
       to: [user.email],
-      subject: "أكّدي بريدك الإلكتروني في رفوف",
-      text: `مرحبًا ${user.name}،\n\nلتأكيد بريدك الإلكتروني وفتح حسابك في رفوف، افتحي الرابط التالي خلال 24 ساعة:\n${verifyUrl}\n\nإذا لم تنشئي هذا الحساب، يمكنك تجاهل هذه الرسالة.`,
-      html: `<div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.9;color:#292a25"><h2>أهلًا ${greeting}،</h2><p>اضغطي الزر لتأكيد بريدك الإلكتروني وفتح حسابك في رفوف. الرابط صالح لمدة 24 ساعة.</p><p><a href="${verifyUrl}" style="display:inline-block;padding:12px 20px;background:#30342b;color:white;text-decoration:none;border-radius:6px">تأكيد البريد الإلكتروني</a></p><p>إذا لم تنشئي هذا الحساب، يمكنك تجاهل هذه الرسالة.</p></div>`
+      subject: "أكّدي بريدك الإلكتروني في بسملة",
+      text: `مرحبًا ${user.name}،\n\nلتأكيد بريدك الإلكتروني وفتح حسابك في بسملة، افتحي الرابط التالي خلال 24 ساعة:\n${verifyUrl}\n\nإذا لم تنشئي هذا الحساب، يمكنك تجاهل هذه الرسالة.`,
+      html: `<div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.9;color:#292a25"><h2>أهلًا ${greeting}،</h2><p>اضغطي الزر لتأكيد بريدك الإلكتروني وفتح حسابك في بسملة. الرابط صالح لمدة 24 ساعة.</p><p><a href="${verifyUrl}" style="display:inline-block;padding:12px 20px;background:#30342b;color:white;text-decoration:none;border-radius:6px">تأكيد البريد الإلكتروني</a></p><p>إذا لم تنشئي هذا الحساب، يمكنك تجاهل هذه الرسالة.</p></div>`
     })
   });
   if (!response.ok) throw new Error(`EMAIL_PROVIDER_ERROR_${response.status}`);
@@ -194,8 +194,8 @@ async function sendPasswordResetEmail(request, user, env, db) {
     body: JSON.stringify({
       from: env.EMAIL_FROM,
       to: [user.email],
-      subject: "إعادة تعيين كلمة المرور — رفوف",
-      text: `مرحبًا ${user.name}،\n\nلإنشاء كلمة مرور جديدة لحسابك في رفوف، افتحي الرابط التالي خلال 30 دقيقة:\n${resetUrl}\n\nإذا لم تطلبي إعادة التعيين، يمكنك تجاهل هذه الرسالة.`,
+      subject: "إعادة تعيين كلمة المرور — بسملة",
+      text: `مرحبًا ${user.name}،\n\nلإنشاء كلمة مرور جديدة لحسابك في بسملة، افتحي الرابط التالي خلال 30 دقيقة:\n${resetUrl}\n\nإذا لم تطلبي إعادة التعيين، يمكنك تجاهل هذه الرسالة.`,
       html: `<div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.9;color:#292a25"><h2>أهلًا ${greeting}،</h2><p>اضغطي الرابط لإعادة تعيين كلمة المرور. الرابط صالح لمدة 30 دقيقة، وسيتم تسجيل خروج أجهزتك الأخرى عند تغيير كلمة المرور.</p><p><a href="${resetUrl}" style="display:inline-block;padding:12px 20px;background:#30342b;color:white;text-decoration:none;border-radius:6px">إعادة تعيين كلمة المرور</a></p><p>إذا لم تطلبي ذلك، يمكنك تجاهل هذه الرسالة.</p></div>`
     })
   });
