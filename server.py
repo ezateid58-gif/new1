@@ -436,7 +436,7 @@ def current_user():
 def get_books():
     result = []
     for book in load_catalog():
-        result.append({**book, "chapter_count": len(book.get("chapters", []))})
+        result.append({**book, "chapter_count": book.get("chapter_count") or len(book.get("chapters", []))})
     return jsonify(result)
 
 
@@ -511,7 +511,8 @@ def set_progress():
     book = next((item for item in load_catalog() if item["id"] == book_id), None)
     if book is None:
         return jsonify({"error": "Book not found"}), 404
-    if chapter_index >= len(book.get("chapters", [])):
+    max_chapters = book.get("chapter_count") or len(book.get("chapters", []))
+    if chapter_index >= max_chapters:
         return jsonify({"error": "Invalid chapter_index"}), 400
     connection = db()
     connection.execute(

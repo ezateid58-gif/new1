@@ -298,7 +298,10 @@ async function route(request, env) {
 
   if (path === "/api/books" && method === "GET") {
     const catalog = await getVisibleBooks(db);
-    return json(catalog.map(({ chapters, ...book }) => ({ ...book, chapter_count: chapters.length })));
+    return json(catalog.map(({ chapters, ...book }) => ({
+      ...book,
+      chapter_count: book.chapter_count || chapters.length
+    })));
   }
 
   const bookMatch = path.match(/^\/api\/books\/([a-z0-9-]+)$/);
@@ -651,7 +654,8 @@ async function route(request, env) {
     const data = await readJson(request);
     const book = (await getVisibleBooks(db)).find(item => item.id === data?.book_id);
     const chapterIndex = data?.chapter_index;
-    if (!book || !Number.isInteger(chapterIndex) || chapterIndex < 0 || chapterIndex >= book.chapters.length) {
+    const maxChapters = book ? (book.chapter_count || book.chapters.length) : 0;
+    if (!book || !Number.isInteger(chapterIndex) || chapterIndex < 0 || chapterIndex >= maxChapters) {
       return json({ error: "بيانات تقدم القراءة غير صالحة" }, 400);
     }
     await db.prepare(`

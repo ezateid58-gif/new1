@@ -40,7 +40,17 @@ function formatChapterCount(count) {
 function sourceLink(book) {
   const sourceUrl = book.source_url;
   if (typeof sourceUrl !== "string" || !sourceUrl.startsWith("https://ar.wikisource.org/wiki/")) return "";
-  return `<a class="source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">مصدر النص · ويكي مصدر</a>`;
+  const label = book.full_text ? "مصدر النص الكامل · ويكي مصدر العربية" : "مصدر النص · ويكي مصدر";
+  return `<a class="source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+}
+
+function sourceAttribution(book) {
+  const link = sourceLink(book);
+  if (!link) return "";
+  const parts = [link];
+  if (book.license) parts.push(`<span>${escapeHtml(book.license)}</span>`);
+  if (book.source_rev) parts.push(`<span>رقم المراجعة: ${escapeHtml(book.source_rev)}</span>`);
+  return parts.join(" · ");
 }
 
 async function api(path, options) {
@@ -153,7 +163,12 @@ async function loadLibrary() {
 }
 
 function getCategories() {
-  return ["الكل", ...new Set(books.map(book => book.category))];
+  const hasFullText = books.some(book => book.full_text === true);
+  return [
+    "الكل",
+    ...(hasFullText ? ["كتب كاملة"] : []),
+    ...new Set(books.map(book => book.category))
+  ];
 }
 
 function renderCategories() {
@@ -181,7 +196,7 @@ function bookCard(book) {
         <p>${escapeHtml(book.description)}</p>
         ${sourceLink(book)}
         <div class="book-card-bottom">
-          <span class="chapter-count">${formatChapterCount(book.chapter_count || 0)} <i>·</i> قراءة قصيرة</span>
+          <span class="chapter-count">${formatChapterCount(book.chapter_count || 0)} <i>·</i> ${book.full_text ? "نص كامل" : "بطاقة تعريفية"}</span>
           <button class="read-button" type="button" data-read="${escapeHtml(book.id)}">${savedProgress ? "أكمل القراءة" : "اقرأ الآن"} <span aria-hidden="true">←</span></button>
         </div>
       </div>
@@ -191,7 +206,9 @@ function bookCard(book) {
 function getVisibleBooks() {
   const query = state.query.trim().toLocaleLowerCase("ar");
   return books.filter(book => {
-    const matchesCategory = state.category === "الكل" || book.category === state.category;
+    const matchesCategory = state.category === "الكل"
+      || (state.category === "كتب كاملة" && book.full_text === true)
+      || book.category === state.category;
     const searchable = `${book.title} ${book.author} ${book.category} ${book.description}`.toLocaleLowerCase("ar");
     return matchesCategory && searchable.includes(query);
   });
@@ -216,11 +233,19 @@ function renderBooks() {
 }
 
 async function fetchBookDetail(bookId) {
+  const summary = books.find(item => item.id === bookId);
+  if (summary?.full_text_url && summary.full_text_url.startsWith("/books/")) {
+    try {
+      const response = await fetch(summary.full_text_url);
+      if (response.ok) return await response.json();
+    } catch (error) {
+      console.error(error);
+    }
+  }
   try {
     return await api(`/api/books/${encodeURIComponent(bookId)}`);
   } catch (error) {
-    const localBook = books.find(item => item.id === bookId && Array.isArray(item.chapters));
-    if (localBook) return localBook;
+    if (summary && Array.isArray(summary.chapters)) return summary;
     throw error;
   }
 }
@@ -285,8 +310,8 @@ function updateReader({ persist = true } = {}) {
   document.querySelector("#readerChapterTitle").textContent = book.author;
   document.querySelector("#pageMeta").textContent = `${book.category}  /  ${book.author}`;
   document.querySelector("#pageTitle").textContent = chapter.title;
-  const source = sourceLink(book);
-  document.querySelector("#readerContent").innerHTML = `${chapter.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}${source ? `<p class="reader-source">${source}</p>` : ""}`;
+  const attribution = sourceAttribution(book);
+  document.querySelector("#readerContent").innerHTML = `${chapter.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}${attribution ? `<p class="reader-source">${attribution}</p>` : ""}`;
   applyReaderFontSize();
   document.querySelector("#chapterList").innerHTML = book.chapters.map((item, index) => `
     <button class="toc-item ${index === state.currentChapter ? "current" : ""}" type="button" data-chapter="${index}"><span>${String(index + 1).padStart(2, "0")}</span>${escapeHtml(item.title)}</button>
