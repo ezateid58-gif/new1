@@ -124,7 +124,7 @@ kbd { display: inline-grid; place-items: center; width: 19px; height: 21px; bord
 .cover-decoration::before, .cover-decoration::after { position: absolute; inset: 13px; border: 1px solid rgba(255,255,255,.13); border-radius: inherit; content: ""; }
 .cover-decoration::after { inset: 28px; }
 .cover-category { position: absolute; z-index: 1; top: 31px; color: rgba(255,250,240,.72); font-size: 9px; }
-.book-cover > h3 { z-index: 1; max-width: 80%; margin: 0; font-family: var(--serif); font-size: 29px; font-weight: 700; text-align: center; line-height: 1.4; }
+.book-cover > h3 { z-index: 1; max-width: 84%; margin: 0; font-family: var(--serif); font-size: clamp(20px, 2.2vw, 27px); font-weight: 700; text-align: center; line-height: 1.32; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .cover-author { z-index: 1; margin-top: 11px; color: rgba(255,250,240,.8); font-size: 9px; }
 .cover-brand { position: absolute; z-index: 1; bottom: 24px; font-family: var(--serif); font-size: 13px; }
 .cover-label { position: absolute; z-index: 1; top: 14px; right: 13px; padding: 4px 8px; border: 1px solid rgba(255,255,255,.27); border-radius: 12px; background: rgba(255,255,255,.13); font-size: 8px; }
@@ -331,7 +331,7 @@ body.dark .reader-tool, body.dark .reader-close { border-color: #4a4e42; color: 
   .book-count { padding-top: 22px; font-size: 9px; }
   .book-grid { gap: 22px 13px; }
   .book-cover { height: 210px; }
-  .book-cover > h3 { font-size: 24px; }
+  .book-cover > h3 { font-size: 20px; -webkit-line-clamp: 3; }
   .cover-category { top: 27px; }
   .cover-brand { bottom: 20px; }
   .cover-label { top: 12px; right: 11px; padding: 3px 6px; font-size: 7px; }
