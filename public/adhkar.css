@@ -1,0 +1,740 @@
+.adhkar-page {
+  width: min(980px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 36px 0 80px;
+}
+
+.adhkar-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.adhkar-hero h1 {
+  margin: 6px 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 46px);
+  line-height: 1.2;
+}
+
+.adhkar-hero p {
+  max-width: 600px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.adhkar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+  color: var(--olive-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.adhkar-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Hub Grid */
+.adhkar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.adhkar-hub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.adhkar-hub-card:hover {
+  transform: translateY(-3px);
+  border-color: #c2c8b2;
+  box-shadow: 0 12px 28px rgba(41, 42, 37, .07);
+}
+
+.hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hub-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 22px;
+  color: #fffaf0;
+}
+
+.hub-icon.tone-sage { background: linear-gradient(145deg, #96a087, #69745d); }
+.hub-icon.tone-night { background: linear-gradient(145deg, #647387, #3d4b60); }
+.hub-icon.tone-blue { background: linear-gradient(145deg, #718990, #50666c); }
+.hub-icon.tone-plum { background: linear-gradient(145deg, #a28a96, #756271); }
+.hub-icon.tone-green { background: linear-gradient(145deg, #a4a77b, #747951); }
+.hub-icon.tone-rose { background: linear-gradient(145deg, #c58f78, #9d6659); }
+
+.hub-badge {
+  padding: 4px 9px;
+  border-radius: 14px;
+  background: #edf0e7;
+  color: var(--olive-dark);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hub-badge.done {
+  background: #e2ebd8;
+  color: #365224;
+}
+
+.adhkar-hub-card h2 {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.adhkar-hub-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.85;
+}
+
+.hub-progress {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.hub-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hub-progress-track,
+.adhkar-progress-track {
+  height: 5px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #eae6dc;
+}
+
+.hub-progress-track i,
+.adhkar-progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--olive);
+  transition: width .25s ease;
+}
+
+.hub-completed-time {
+  color: #466134;
+  font-weight: 700;
+}
+
+.tasbih-feature-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-top: 28px;
+  padding: 24px 26px;
+  border: 1px solid #ccd3bc;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f3f5ec, #ebeede);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.tasbih-feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(41, 42, 37, .07);
+}
+
+.tasbih-feature-card h2 {
+  margin: 4px 0 6px;
+  font-family: var(--serif);
+  font-size: 28px;
+}
+
+.tasbih-feature-card p {
+  margin: 0;
+  color: #5e6155;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+/* Status & Completion Panel */
+.adhkar-summary {
+  position: sticky;
+  top: 78px;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px 18px;
+  align-items: center;
+  margin: 20px 0 22px;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 254, 250, .96);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(41, 42, 37, .05);
+}
+
+.summary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.summary-meta b {
+  color: var(--olive-dark);
+}
+
+.summary-time {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.summary-time.is-done {
+  color: #3f5d2c;
+  font-weight: 700;
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adhkar-btn {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.adhkar-btn:hover {
+  border-color: var(--olive);
+  color: var(--olive-dark);
+}
+
+.adhkar-btn-primary {
+  border-color: #30342b;
+  background: #30342b;
+  color: #fff;
+}
+
+.adhkar-btn-primary:hover {
+  border-color: var(--olive-dark);
+  background: var(--olive-dark);
+  color: #fff;
+}
+
+.adhkar-summary .adhkar-progress-track {
+  grid-column: 1 / -1;
+}
+
+.completion-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding: 20px 22px;
+  border: 1px solid #b9cfa4;
+  border-radius: 12px;
+  background: #edf4e6;
+  color: #2f4720;
+}
+
+.completion-banner h2 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 25px;
+}
+
+.completion-banner p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+
+/* Dhikr Cards */
+.adhkar-list {
+  display: grid;
+  gap: 14px;
+}
+
+.dhikr-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 20px 22px;
+  transition: border-color .2s, background-color .2s;
+}
+
+.dhikr-card.is-complete {
+  border-color: #b7cba4;
+  background: #f4f8ef;
+}
+
+.dhikr-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.8vw, 25px);
+  line-height: 2.1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.dhikr-note {
+  margin: 12px 0 0;
+  padding-right: 12px;
+  border-right: 2px solid #dfe3d3;
+  color: #6b6b61;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.dhikr-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.dhikr-source {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.dhikr-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dhikr-count-btn {
+  min-width: 112px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: #30342b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s, background-color .2s;
+}
+
+.dhikr-count-btn:hover {
+  background: var(--olive-dark);
+}
+
+.dhikr-count-btn:active {
+  transform: scale(.96);
+}
+
+.dhikr-count-btn.is-complete {
+  background: #51703a;
+}
+
+.dhikr-mini-btn {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.dhikr-mini-btn:hover {
+  border-color: var(--olive);
+  color: var(--olive-dark);
+}
+
+/* Electronic Tasbih */
+.tasbih-section {
+  margin-top: 38px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+
+.tasbih-card {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 28px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.tasbih-card h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 30px;
+}
+
+.tasbih-subtitle {
+  margin: -10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tasbih-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  max-width: 720px;
+}
+
+.tasbih-chip {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tasbih-chip.active {
+  border-color: #b7c2a3;
+  background: #edf0e7;
+  color: var(--olive-dark);
+  font-weight: 700;
+}
+
+.tasbih-phrase {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 4vw, 32px);
+  color: var(--olive-dark);
+  min-height: 44px;
+}
+
+.tasbih-target-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tasbih-target-btn {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.tasbih-target-btn.active {
+  border-color: var(--olive);
+  background: #edf0e7;
+  color: var(--olive-dark);
+  font-weight: 700;
+}
+
+.tasbih-dial {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #7b8864, #4b5638);
+  color: #fffaf0;
+  box-shadow: 0 14px 34px rgba(55, 65, 42, .25), inset 0 2px 6px rgba(255, 255, 255, .2);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .1s ease, box-shadow .15s ease;
+}
+
+.tasbih-dial:active {
+  transform: scale(.95);
+  box-shadow: 0 6px 18px rgba(55, 65, 42, .24);
+}
+
+.tasbih-dial-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: conic-gradient(var(--olive) var(--tasbih-deg, 0deg), rgba(101, 112, 79, .18) 0deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  pointer-events: none;
+}
+
+.tasbih-count {
+  display: block;
+  font-family: var(--serif);
+  font-size: 58px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tasbih-count-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: rgba(255, 250, 240, .82);
+}
+
+.tasbih-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.tasbih-stats b {
+  color: var(--ink);
+}
+
+.tasbih-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.adhkar-nav-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.adhkar-credit {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+/* Dark Mode */
+body.dark .adhkar-hub-card,
+body.dark .dhikr-card,
+body.dark .tasbih-card {
+  border-color: #3a3d34;
+  background: var(--paper);
+}
+
+body.dark .adhkar-summary {
+  border-color: #3a3d34;
+  background: rgba(37, 40, 32, .96);
+}
+
+body.dark .hub-badge {
+  background: #333a2a;
+  color: #d1d9ba;
+}
+
+body.dark .hub-badge.done {
+  background: #2f4325;
+  color: #c7e2b5;
+}
+
+body.dark .hub-completed-time,
+body.dark .summary-time.is-done {
+  color: #b7dda0;
+}
+
+body.dark .hub-progress-track,
+body.dark .adhkar-progress-track {
+  background: #3a3d34;
+}
+
+body.dark .tasbih-feature-card {
+  border-color: #4b543f;
+  background: linear-gradient(135deg, #2d3226, #25291f);
+}
+
+body.dark .tasbih-feature-card p {
+  color: #b4b2a7;
+}
+
+body.dark .completion-banner {
+  border-color: #4c693c;
+  background: #2a3723;
+  color: #d7e8c9;
+}
+
+body.dark .dhikr-card.is-complete {
+  border-color: #4e693f;
+  background: #263120;
+}
+
+body.dark .dhikr-note {
+  border-color: #4c5441;
+  color: #b9b7ac;
+}
+
+body.dark .adhkar-btn {
+  border-color: #414439;
+  background: #252820;
+  color: var(--ink);
+}
+
+body.dark .adhkar-btn-primary {
+  border-color: #556144;
+  background: #4e5b3e;
+  color: #fff;
+}
+
+body.dark .tasbih-chip,
+body.dark .tasbih-target-btn {
+  border-color: #414439;
+  background: #1d201a;
+  color: #c5c3b8;
+}
+
+body.dark .tasbih-chip.active,
+body.dark .tasbih-target-btn.active {
+  border-color: #6b7658;
+  background: #333a2a;
+  color: #dbe3c9;
+}
+
+body.dark .dhikr-count-btn {
+  background: #4e5b3e;
+}
+
+body.dark .dhikr-count-btn.is-complete {
+  background: #466833;
+}
+
+@media (max-width: 900px) {
+  .adhkar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .adhkar-summary {
+    top: 108px;
+  }
+}
+
+@media (max-width: 640px) {
+  .adhkar-page {
+    width: calc(100% - 28px);
+    padding-top: 22px;
+  }
+  .adhkar-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .adhkar-grid {
+    grid-template-columns: 1fr;
+  }
+  .adhkar-summary {
+    grid-template-columns: 1fr;
+    top: 104px;
+    padding: 13px 14px;
+  }
+  .tasbih-feature-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .dhikr-card {
+    padding: 16px;
+  }
+  .dhikr-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dhikr-controls {
+    justify-content: space-between;
+  }
+  .dhikr-count-btn {
+    flex: 1;
+  }
+  .tasbih-dial {
+    width: 176px;
+    height: 176px;
+  }
+  .tasbih-count {
+    font-size: 50px;
+  }
+}

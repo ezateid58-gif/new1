@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f1">
   <meta name="description" content="اقرأ القرآن الكريم كاملًا مع اختيارات تفسير مقروءة عربية في مكتبة رفوف.">
+  <link rel="canonical" href="https://rafoof-1zj.pages.dev/quran">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="القرآن الكريم والتفسير — رفوف">
+  <meta property="og:description" content="اقرأ القرآن الكريم كاملًا مع اختيارات تفسير مقروءة عربية في مكتبة رفوف.">
+  <meta property="og:url" content="https://rafoof-1zj.pages.dev/quran">
   <title>القرآن الكريم والتفسير — رفوف</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +26,16 @@
     <nav class="main-nav" aria-label="القائمة الرئيسية">
       <a class="nav-link" href="/">الرئيسية</a>
       <a class="nav-link active" href="/quran">القرآن الكريم</a>
+      <a class="nav-link" href="/hadith">الأحاديث</a>
+      <a class="nav-link" href="/adhkar">الأذكار</a>
+      <a class="nav-link" href="/tasbih">السبحة</a>
       <a class="nav-link" href="/#library">المكتبة</a>
     </nav>
+    <div class="header-actions">
+      <button class="round-button" id="themeToggle" type="button" aria-label="تبديل إلى الوضع الليلي" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.4 8.4 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      </button>
+    </div>
   </header>
 
   <main class="quran-page">
@@ -64,6 +78,7 @@
     </article>
   </main>
 
+  <script src="/theme.js"></script>
   <script src="/quran.js"></script>
 </body>
 </html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="description" content="جميع الأذكار الإسلامية في صفحات منفصلة: أذكار الصباح، أذكار المساء، أذكار بعد الصلاة، أذكار النوم، أذكار الاستيقاظ، أذكار اليوم والليلة، مع سبحة إلكترونية وتتبع وقت الانتهاء.">
+  <link rel="canonical" href="https://rafoof-1zj.pages.dev/adhkar">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="الأذكار اليومية — رفوف">
+  <meta property="og:description" content="صفحة جامعة لجميع الأذكار في صفحات منفصلة مع عدّاد تفاعلي ووقت الانتهاء وسبحة إلكترونية.">
+  <meta property="og:url" content="https://rafoof-1zj.pages.dev/adhkar">
+  <title>الأذكار اليومية — رفوف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/adhkar.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="رفوف - الرئيسية">
+      <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>رَفوف</span>
+    </a>
+    <nav class="main-nav" aria-label="القائمة الرئيسية">
+      <a class="nav-link" href="/">الرئيسية</a>
+      <a class="nav-link" href="/quran">القرآن الكريم</a>
+      <a class="nav-link" href="/hadith">الأحاديث</a>
+      <a class="nav-link active" href="/adhkar">الأذكار</a>
+      <a class="nav-link" href="/tasbih">السبحة</a>
+      <a class="nav-link" href="/#library">المكتبة</a>
+    </nav>
+    <div class="header-actions">
+      <button class="round-button" id="themeToggle" type="button" aria-label="تبديل إلى الوضع الليلي" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.4 8.4 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="adhkar-page">
+    <section class="adhkar-hero">
+      <div>
+        <span class="section-kicker">حصن المسلم اليومي</span>
+        <h1>الأذكار اليومية</h1>
+        <p>كل قسم من الأذكار في صفحة مستقلة مع عدّاد تفاعلي لكل ذكر، وحفظ وقت الانتهاء يوميًا على جهازك، وسبحة إلكترونية مدمجة في كل صفحة.</p>
+      </div>
+      <a class="adhkar-btn adhkar-btn-primary" href="/tasbih">افتح السبحة الإلكترونية <span aria-hidden="true">←</span></a>
+    </section>
+
+    <section class="adhkar-grid" id="adhkarHubGrid" aria-label="أقسام الأذكار"></section>
+
+    <a class="tasbih-feature-card" href="/tasbih">
+      <div>
+        <span class="section-kicker">عدّاد ذكر مخصص</span>
+        <h2>السبحة الإلكترونية</h2>
+        <p id="tasbihHubSummary">سبّح بعدّاد ذكي مع أهداف متعددة (33 / 99 / 100 / مفتوح) وحفظ تلقائي للإجمالي اليومي.</p>
+      </div>
+      <span class="adhkar-btn adhkar-btn-primary">ابدأ التسبيح <span aria-hidden="true">←</span></span>
+    </a>
+
+    <footer class="adhkar-credit">
+      الأذكار مجمّعة من كتاب «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني مع ذكر المصدر لكل ذكر. يُحفظ تقدمك ووقت الانتهاء محليًا في متصفحك.
+    </footer>
+  </main>
+
+  <script src="/theme.js"></script>
+  <script src="/adhkar-data.js"></script>
+  <script src="/tasbih.js"></script>
+  <script src="/adhkar-hub.js"></script>
+</body>
+</html>

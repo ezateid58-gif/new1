@@ -24,8 +24,41 @@ async function fetchJson(url) {
   return payload.data;
 }
 
+const BISMILLAH_LETTERS = "بسماللهالرحمنالرحيم";
+
+function normalizeDigits(value) {
+  return String(value).replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 0x0660));
+}
+
+function stripLeadingBismillah(text) {
+  const cleaned = String(text || "").replace(/^\uFEFF/, "").trim();
+  let matched = 0;
+  let index = 0;
+
+  while (index < cleaned.length && matched < BISMILLAH_LETTERS.length) {
+    const char = cleaned[index];
+    if (/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\s]/.test(char)) {
+      index += 1;
+      continue;
+    }
+    const normalized = char.replace(/[إأآٱ]/g, "ا");
+    if (normalized !== BISMILLAH_LETTERS[matched]) {
+      return cleaned;
+    }
+    matched += 1;
+    index += 1;
+  }
+
+  if (matched !== BISMILLAH_LETTERS.length) return cleaned;
+  while (index < cleaned.length && /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640\s]/.test(cleaned[index])) {
+    index += 1;
+  }
+  const rest = cleaned.slice(index).trim();
+  return rest || cleaned;
+}
+
 function renderSurahList(query = "") {
-  const normalized = query.trim().toLocaleLowerCase("ar");
+  const normalized = normalizeDigits(query.trim()).toLocaleLowerCase("ar");
   const visible = surahs.filter(surah =>
     !normalized
     || String(surah.number).includes(normalized)
@@ -58,24 +91,14 @@ async function loadSurah(surahNumber) {
     if (sequence !== loadSequence) return;
 
     surahTitle.textContent = quran.name;
-    quranMeta.textContent = `${quran.revelationType === "Meccan" ? "مكية" : "مدنية"} · ${quran.numberOfAyahs} آية · ${escapeHtml(tafsir.edition.name)}`;
-    bismillah.hidden = quran.number !== 1 && quran.number !== 9;
+    quranMeta.textContent = `${quran.revelationType === "Meccan" ? "مكية" : "مدنية"} · ${quran.numberOfAyahs} آية · ${tafsir.edition.name}`;
+    bismillah.hidden = quran.number === 1 || quran.number === 9;
 
     ayahList.innerHTML = quran.ayahs.map((ayah, index) => {
       const explanation = tafsir.ayahs[index]?.text?.trim();
-      let ayahText = ayah.text.trim();
+      let ayahText = String(ayah.text || "").replace(/^\uFEFF/, "").trim();
       if (quran.number !== 1 && quran.number !== 9 && index === 0) {
-        const lines = ayahText.split(/\n/);
-        if (lines.length > 1) {
-          const normalized = lines[0].normalize("NFKC")
-            .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
-            .replace(/[إأآٱ]/g, "ا")
-            .replace(/ـ/g, "")
-            .replace(/\s+/g, "");
-          if (normalized.includes("بسماللهالرحمنالرحيم")) {
-            ayahText = lines.slice(1).join("\n").trim();
-          }
-        }
+        ayahText = stripLeadingBismillah(ayahText);
       }
       return `
         <section class="ayah-row" id="ayah-${ayah.numberInSurah}">
@@ -92,7 +115,7 @@ async function loadSurah(surahNumber) {
   } catch (error) {
     if (sequence !== loadSequence) return;
     console.error(error);
-    ayahList.innerHTML = '<div class="quran-error">تعذر تحميل السورة والتفسير الآن. حاولي مرة أخرى أو اختاري تفسيرًا آخر.</div>';
+    ayahList.innerHTML = '<div class="quran-error">تعذر تحميل السورة والتفسير الآن. حاول مرة أخرى أو اختر تفسيرًا آخر.</div>';
   }
 }
 

@@ -14,7 +14,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 85px; }
 body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); font-family: var(--sans); }
-button, input { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button { color: inherit; }
 a { color: inherit; }
 [hidden] { display: none !important; }
@@ -37,8 +37,8 @@ a { color: inherit; }
 .brand-icon i { display: block; width: 7px; height: 17px; border: 1.5px solid var(--olive); border-radius: 2px 2px 1px 1px; transform: skewY(-8deg); }
 .brand-icon i:nth-child(2) { height: 21px; transform: skewY(0); background: #e8e7d8; }
 .brand-icon i:nth-child(3) { transform: skewY(8deg); }
-.main-nav { display: flex; align-items: center; gap: 38px; height: 100%; }
-.nav-link { position: relative; display: inline-flex; align-items: center; height: 100%; color: #77766f; text-decoration: none; font-size: 13px; font-weight: 600; transition: color .2s; }
+.main-nav { display: flex; align-items: center; gap: 30px; height: 100%; }
+.nav-link { position: relative; display: inline-flex; align-items: center; height: 100%; color: #77766f; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; transition: color .2s; }
 .nav-link:hover, .nav-link.active { color: var(--olive-dark); }
 .nav-link.active::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--olive); content: ""; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
@@ -164,15 +164,7 @@ kbd { display: inline-grid; place-items: center; width: 19px; height: 21px; bord
 .continue-arrow { margin: 0 12px; color: var(--olive); font-size: 20px; }
 
 .islamic-section { padding-top: 68px; padding-bottom: 78px; }
-.article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.article-card { min-height: 220px; display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
-.article-kicker { color: var(--olive); font-size: 9px; font-weight: 700; }
-.article-card h3 { margin: 9px 0 8px; font-family: var(--serif); font-size: 21px; line-height: 1.45; }
-.article-card p { margin: 0 0 18px; color: var(--muted); font-size: 11px; line-height: 2; }
-.article-link { margin-top: auto; color: var(--olive-dark); font-size: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-
-.islamic-section { padding-top: 68px; padding-bottom: 78px; }
-.article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.article-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .article-card { min-height: 220px; display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 .article-kicker { color: var(--olive); font-size: 9px; font-weight: 700; }
 .article-card h3 { margin: 9px 0 8px; font-family: var(--serif); font-size: 21px; line-height: 1.45; }
@@ -219,7 +211,7 @@ kbd { display: inline-grid; place-items: center; width: 19px; height: 21px; bord
 .reader-page { width: min(720px, calc(100% - 60px)); margin: 0 auto; padding: 75px 0 50px; }
 .page-meta { color: #899077; font-size: 10px; }
 .reader-page h1 { margin: 14px 0 29px; font-family: var(--serif); font-size: 42px; }
-.reader-content { min-height: 310px; color: #424139; font-family: var(--serif); font-size: 19px; line-height: 2.2; }
+.reader-content { min-height: 310px; color: #424139; font-family: var(--serif); font-size: 19px; line-height: 2.2; overflow-wrap: anywhere; }
 .reader-content p { margin: 0 0 22px; white-space: pre-line; }
 .reader-content .reader-source { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-family: inherit; font-size: 12px; line-height: 1.6; }
 .reader-source .source-link { font-size: 12px; }
@@ -237,43 +229,59 @@ kbd { display: inline-grid; place-items: center; width: 19px; height: 21px; bord
 
 body.dark { --ink: #eeede6; --muted: #aaa99e; --line: #3a3d34; --paper: #252820; --canvas: #1d201a; --olive: #b4bd9b; --olive-dark: #cad3ad; }
 body.dark .site-header { border-color: #383b32; background: rgba(29,32,26,.94); }
+body.dark .nav-link { color: #b4b2a7; }
+body.dark .nav-link:hover, body.dark .nav-link.active { color: var(--olive-dark); }
 body.dark .header-search { border-color: #414439; background: #252820; }
 body.dark .header-search input { color: var(--ink); }
+body.dark .header-search input::placeholder { color: #8c8a80; }
+body.dark kbd { border-color: #414439; color: #8f8e83; }
 body.dark .round-button { border-color: #414439; color: #c4c4b8; }
+body.dark .account-button { border-color: #414439; color: #c4c4b8; }
+body.dark .account-button:hover { border-color: #6f785c; color: var(--olive-dark); }
+body.dark .all-books { color: #c2c0b5; }
 body.dark .hero { background: #292d24; }
 body.dark .hero-art { background: #34392e; }
+body.dark .sun-shape { background: #414739; }
+body.dark .art-caption { color: #b6b9a6; }
+body.dark .floating-note { border-color: rgba(255,255,255,.12); background: rgba(37,40,32,.9); color: #b4b2a7; }
+body.dark .floating-note b { color: var(--ink); }
 body.dark .hero-note, body.dark .hero-copy > p { color: #b3b0a5; }
 body.dark .reader-avatars span { border-color: #292d24; }
 body.dark .section-heading, body.dark .book-details { color: var(--ink); }
 body.dark .book-details > p, body.dark .book-byline > span, body.dark .chapter-count { color: #aaa99e; }
 body.dark .book-card-bottom { border-color: #3a3d34; }
 body.dark .continue-card { border-color: #3a3d34; background: #252820; }
+body.dark .continue-progress { background: #3a3d34; }
 body.dark .site-footer { border-color: #3a3d34; background: #22251e; }
 body.dark .site-footer p, body.dark .footer-copy { color: #aaa99e; }
+body.dark .footer-links a { color: #b4b2a7; }
 body.dark .legal-page p, body.dark .legal-page li { color:#b3b0a5; }
 body.dark .category-chip { color: #b4b2a7; }
 body.dark .category-chip.selected { border-color: #535a44; background: #333a2a; color: #d1d9ba; }
+body.dark .reader-dialog { background: #242820; color: #e7e4d8; }
+body.dark .reader-topbar { border-color: #3a3e34; background: #2a2e26; }
+body.dark .reader-toc { border-color: #3a3e34; background: #20241d; }
+body.dark .toc-item { color: #b7b6aa; }
+body.dark .toc-item.current { background: #3a4032; color: #dbe3c9; }
+body.dark .reader-content { color: #d8d5ca; }
+body.dark .chapter-navigation { border-color: #414439; }
+body.dark .reader-tool, body.dark .reader-close { border-color: #4a4e42; color: #d2d0c6; }
+
+@media (max-width: 1020px) {
+  .site-header { padding: 0 22px; gap: 16px; }
+  .main-nav { gap: 18px; }
+  .header-search { width: 180px; }
+}
 
 @media (max-width: 900px) {
   .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 640px) {
-  .article-grid { grid-template-columns: 1fr; }
-  .islamic-section { padding-top: 54px; padding-bottom: 65px; }
-}
-
-@media (max-width: 900px) {
-  .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 1200px) {
-  .hero { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 900px) {
-  .site-header { padding: 0 25px; }
-  .main-nav { gap: 21px; }
-  .header-search { width: 195px; }
+  .site-header { height: auto; flex-wrap: wrap; row-gap: 0; padding: 10px 22px 0; }
+  .brand { order: 1; }
+  .header-actions { order: 2; margin-right: auto; }
+  .main-nav { order: 3; width: 100%; height: 44px; gap: 22px; margin-top: 8px; border-top: 1px solid rgba(41, 42, 37, .08); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .main-nav::-webkit-scrollbar { display: none; }
+  body.dark .main-nav { border-top-color: #383b32; }
+  .header-search { width: 205px; }
   .hero { min-height: 450px; }
   .hero-copy { padding-right: 35px; padding-left: 35px; }
   .hero-art { min-height: 450px; }
@@ -281,20 +289,28 @@ body.dark .category-chip.selected { border-color: #535a44; background: #333a2a; 
   .floating-note { right: 3%; bottom: 55px; }
   .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 20px; }
 }
+
+@media (min-width: 1200px) {
+  .hero { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 640px) {
-  html { scroll-padding-top: 68px; }
-  .site-header { height: 66px; padding: 0 18px; }
+  html { scroll-padding-top: 118px; }
+  .site-header { height: auto; padding: 10px 16px 0; gap: 0 10px; }
   .brand { font-size: 24px; }
-  .main-nav { gap: 16px; margin-right: auto; margin-left: 19px; }
-  .nav-link { font-size: 10px; }
-  .nav-link:nth-child(3) { display: none; }
+  .main-nav { gap: 18px; height: 42px; margin-top: 9px; padding-bottom: 1px; }
+  .nav-link { font-size: 12px; flex: 0 0 auto; }
   .nav-link.active::after { bottom: 0; }
   .header-actions { gap: 7px; }
-  .header-search { position: absolute; top: 66px; right: 0; left: 0; display: none; width: 100%; height: 50px; padding: 0 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: var(--paper); }
+  .header-search { position: absolute; top: 100%; right: 0; left: 0; display: none; width: 100%; height: 50px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: var(--paper); box-shadow: 0 10px 24px rgba(41, 42, 37, .08); }
   .header-search.search-open { display: flex; }
   .header-search kbd { display: none; }
   .mobile-search { display: grid; }
   .round-button { width: 34px; height: 34px; }
+  .account-button { height: 34px; padding: 0 10px; gap: 5px; font-size: 10px; }
+  .account-button span { max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .article-grid { grid-template-columns: 1fr; }
+  .islamic-section { padding-top: 54px; padding-bottom: 65px; }
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .hero-copy { padding: 49px 26px 36px; }
   .hero h1 { margin-top: 18px; font-size: 59px; }
@@ -345,8 +361,8 @@ body.dark .category-chip.selected { border-color: #535a44; background: #333a2a; 
   .chapter-navigation { margin-top: 20px; }
 }
 @media (max-width: 390px) {
-  .main-nav { gap: 11px; margin-left: 10px; }
-  .nav-link { font-size: 9px; }
+  .main-nav { gap: 14px; }
+  .nav-link { font-size: 11px; }
   .brand { gap: 6px; font-size: 21px; }
   .brand-icon { transform: scale(.85); }
   .book-cover { height: 185px; }
@@ -381,12 +397,10 @@ body.dark .contact-form input, body.dark .contact-form select, body.dark .contac
 
 @media (max-width: 640px) {
   .contact-section { padding: 52px 18px; }
-  .article-grid { grid-template-columns: 1fr; }
   .contact-inner { grid-template-columns: 1fr; gap: 24px; }
   .contact-copy { padding: 0; }
   .contact-copy h2 { font-size: 42px; }
   .contact-note { margin-top: 14px; }
   .contact-form { gap: 13px; padding: 19px; }
   .contact-fields { grid-template-columns: 1fr; gap: 13px; }
-  .main-nav .nav-link:nth-child(4) { display: none; }
 }

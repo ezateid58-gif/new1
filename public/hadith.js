@@ -40,13 +40,19 @@ function getHadithNumber(hadith) {
   return "-";
 }
 
+function normalizeDigits(value) {
+  return String(value).replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 0x0660));
+}
+
 function getVisibleHadiths() {
   const query = hadithSearch.value.trim().toLocaleLowerCase("ar");
   if (!query) return hadiths;
+  const digitQuery = normalizeDigits(query);
   return hadiths.filter(hadith => {
     const text = String(hadith.text || "").toLocaleLowerCase("ar");
     const number = String(getHadithNumber(hadith));
-    return text.includes(query) || number === query;
+    const altNumber = String(hadith.hadithnumber || "");
+    return text.includes(query) || number === digitQuery || altNumber === digitQuery;
   });
 }
 

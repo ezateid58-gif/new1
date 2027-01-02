@@ -36,7 +36,7 @@ function renderBooks() {
   document.querySelector("#bookList").innerHTML = knownBooks.map(book => `
     <article class="admin-entry">
       <h3>${escapeHtml(book.title)}</h3>
-      <div class="admin-entry-meta"><span>${escapeHtml(book.author)}</span><span>·</span><span>${escapeHtml(book.category)}</span><span>·</span><span>${book.chapters.length} فصول</span></div>
+      <div class="admin-entry-meta"><span>${escapeHtml(book.author)}</span><span>·</span><span>${escapeHtml(book.category)}</span><span>·</span><span>${Array.isArray(book.chapters) ? book.chapters.length : 0} فصول</span></div>
       <div class="admin-actions">
         <button class="admin-secondary" type="button" data-edit-book="${escapeHtml(book.id)}">تعديل JSON</button>
         <button class="admin-secondary" type="button" data-toggle-book="${escapeHtml(book.id)}" data-active="${book.is_active}">${book.is_active ? "إخفاء الكتاب" : "إظهار الكتاب"}</button>

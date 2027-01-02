@@ -7,7 +7,9 @@ const state = {
   fontSize: 19,
   readerDark: false,
   favorites: [],
-  progress: {}
+  progress: {},
+  loadFailed: false,
+  continueSequence: 0
 };
 
 const bookGrid = document.querySelector("#bookGrid");
@@ -18,6 +20,21 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
+}
+
+function formatBookCount(count) {
+  if (count === 0) return "لا توجد كتب";
+  if (count === 1) return "كتاب واحد";
+  if (count === 2) return "كتابان";
+  if (count >= 3 && count <= 10) return `${count} كتب`;
+  return `${count} كتابًا`;
+}
+
+function formatChapterCount(count) {
+  if (count === 1) return "فصل واحد";
+  if (count === 2) return "فصلان";
+  if (count >= 3 && count <= 10) return `${count} فصول`;
+  return `${count} فصلًا`;
 }
 
 function sourceLink(book) {
@@ -83,24 +100,53 @@ document.querySelector("#contactForm").addEventListener("submit", async event =>
     console.error(error);
     submitButton.disabled = false;
     submitButton.firstChild.textContent = originalText;
-    alert("تعذر إرسال الرسالة الآن. حاولي مرة أخرى.");
+    alert("تعذر إرسال الرسالة الآن. حاول مرة أخرى.");
   }
 });
 
+async function fetchFallbackBooks() {
+  const response = await fetch("/books.json");
+  if (!response.ok) throw new Error(`Fallback books failed: ${response.status}`);
+  const data = await response.json();
+  return data.map(({ chapters, ...book }) => ({
+    ...book,
+    chapters,
+    chapter_count: Array.isArray(chapters) ? chapters.length : 0
+  }));
+}
+
 async function loadLibrary() {
-  try {
-    const [loadedBooks, preferences, auth] = await Promise.all([
-      api("/api/books"),
-      api("/api/preferences"),
-      api("/api/auth/me")
-    ]);
-    books = loadedBooks;
-    state.favorites = preferences.favorites || [];
-    state.progress = preferences.progress || {};
-    updateAccount(auth);
-  } catch (error) {
-    console.error(error);
+  state.loadFailed = false;
+  const [booksResult, prefsResult, authResult] = await Promise.allSettled([
+    api("/api/books"),
+    api("/api/preferences"),
+    api("/api/auth/me")
+  ]);
+
+  if (booksResult.status === "fulfilled" && Array.isArray(booksResult.value)) {
+    books = booksResult.value;
+  } else {
+    console.error(booksResult.reason);
+    try {
+      books = await fetchFallbackBooks();
+    } catch (fallbackError) {
+      console.error(fallbackError);
+      books = [];
+      state.loadFailed = true;
+    }
   }
+
+  if (prefsResult.status === "fulfilled" && prefsResult.value) {
+    state.favorites = prefsResult.value.favorites || [];
+    state.progress = prefsResult.value.progress || {};
+  }
+
+  if (authResult.status === "fulfilled" && authResult.value) {
+    updateAccount(authResult.value);
+  } else {
+    updateAccount({ authenticated: false });
+  }
+
   renderCategories();
   renderBooks();
   renderContinueCard();
@@ -135,7 +181,7 @@ function bookCard(book) {
         <p>${escapeHtml(book.description)}</p>
         ${sourceLink(book)}
         <div class="book-card-bottom">
-          <span class="chapter-count">${book.chapter_count || 0} فصول <i>·</i> قراءة قصيرة</span>
+          <span class="chapter-count">${formatChapterCount(book.chapter_count || 0)} <i>·</i> قراءة قصيرة</span>
           <button class="read-button" type="button" data-read="${escapeHtml(book.id)}">${savedProgress ? "أكمل القراءة" : "اقرأ الآن"} <span aria-hidden="true">←</span></button>
         </div>
       </div>
@@ -153,10 +199,30 @@ function getVisibleBooks() {
 
 function renderBooks() {
   const visible = getVisibleBooks();
+  const emptyState = document.querySelector("#emptyState");
   bookGrid.innerHTML = visible.map(bookCard).join("");
-  document.querySelector("#bookCount").textContent = `${visible.length} ${visible.length === 1 ? "كتاب" : "كتب"}`;
-  document.querySelector("#emptyState").hidden = visible.length > 0;
+  document.querySelector("#bookCount").textContent = formatBookCount(visible.length);
+  emptyState.hidden = visible.length > 0;
   bookGrid.hidden = visible.length === 0;
+  if (state.loadFailed && !visible.length) {
+    emptyState.querySelector("h3").textContent = "تعذر تحميل الكتب الآن";
+    emptyState.querySelector("p").textContent = "تحقق من الاتصال ثم أعد تحميل الصفحة.";
+    document.querySelector("#clearFilters").textContent = "إعادة المحاولة";
+  } else {
+    emptyState.querySelector("h3").textContent = "لم نعثر على كتاب بهذا الاسم";
+    emptyState.querySelector("p").textContent = "جرّب البحث بكلمة أخرى أو اختر تصنيفًا مختلفًا.";
+    document.querySelector("#clearFilters").textContent = "عرض كل الكتب";
+  }
+}
+
+async function fetchBookDetail(bookId) {
+  try {
+    return await api(`/api/books/${encodeURIComponent(bookId)}`);
+  } catch (error) {
+    const localBook = books.find(item => item.id === bookId && Array.isArray(item.chapters));
+    if (localBook) return localBook;
+    throw error;
+  }
 }
 
 function renderContinueCard() {
@@ -174,8 +240,14 @@ function renderContinueCard() {
     return;
   }
 
-  api(`/api/books/${bookId}`).then(bookDetail => {
-    const safeIndex = Math.min(chapterIndex, bookDetail.chapters.length - 1);
+  const sequence = ++state.continueSequence;
+  fetchBookDetail(bookId).then(bookDetail => {
+    if (sequence !== state.continueSequence) return;
+    if (!Array.isArray(bookDetail.chapters) || !bookDetail.chapters.length) {
+      section.hidden = true;
+      return;
+    }
+    const safeIndex = Math.min(Math.max(chapterIndex, 0), bookDetail.chapters.length - 1);
     const chapter = bookDetail.chapters[safeIndex];
     section.hidden = false;
     document.querySelector("#continueCard").innerHTML = `
@@ -185,13 +257,29 @@ function renderContinueCard() {
         <span class="continue-arrow" aria-hidden="true">←</span>
       </button>`;
   }).catch(() => {
-    section.hidden = true;
+    if (sequence === state.continueSequence) section.hidden = true;
   });
 }
 
-async function updateReader() {
+function applyReaderFontSize() {
+  document.querySelector("#readerContent").style.fontSize = `${state.fontSize}px`;
+}
+
+async function saveProgress(bookId, chapterIndex) {
+  if (!state.authenticated) return;
+  try {
+    await api("/api/progress", {
+      method: "POST",
+      body: JSON.stringify({ book_id: bookId, chapter_index: chapterIndex })
+    });
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function updateReader({ persist = true } = {}) {
   const book = state.currentBook;
-  if (!book) return;
+  if (!book || !Array.isArray(book.chapters) || !book.chapters.length) return;
   const chapter = book.chapters[state.currentChapter];
   document.querySelector("#readerBookTitle").textContent = book.title;
   document.querySelector("#readerChapterTitle").textContent = book.author;
@@ -199,7 +287,7 @@ async function updateReader() {
   document.querySelector("#pageTitle").textContent = chapter.title;
   const source = sourceLink(book);
   document.querySelector("#readerContent").innerHTML = `${chapter.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}${source ? `<p class="reader-source">${source}</p>` : ""}`;
-  document.querySelector("#readerContent").style.fontSize = `${state.fontSize}px`;
+  applyReaderFontSize();
   document.querySelector("#chapterList").innerHTML = book.chapters.map((item, index) => `
     <button class="toc-item ${index === state.currentChapter ? "current" : ""}" type="button" data-chapter="${index}"><span>${String(index + 1).padStart(2, "0")}</span>${escapeHtml(item.title)}</button>
   `).join("");
@@ -209,26 +297,20 @@ async function updateReader() {
   const progress = Math.round(((state.currentChapter + 1) / book.chapters.length) * 100);
   document.querySelector("#progressBar").style.width = `${progress}%`;
   document.querySelector("#progressText").textContent = `${progress}%`;
-  if (state.authenticated) {
+  if (persist && state.authenticated) {
     state.progress[book.id] = state.currentChapter;
     renderContinueCard();
-    try {
-      await api("/api/progress", {
-        method: "POST",
-        body: JSON.stringify({ book_id: book.id, chapter_index: state.currentChapter })
-      });
-    } catch (error) {
-      console.error(error);
-    }
+    saveProgress(book.id, state.currentChapter);
   }
 }
 
 async function openBook(bookId) {
   try {
-    const book = await api(`/api/books/${bookId}`);
+    const book = await fetchBookDetail(bookId);
+    if (!Array.isArray(book.chapters) || !book.chapters.length) return;
     state.currentBook = book;
-    state.currentChapter = Math.min(state.progress[bookId] || 0, book.chapters.length - 1);
-    await updateReader();
+    state.currentChapter = Math.min(Math.max(state.progress[bookId] || 0, 0), book.chapters.length - 1);
+    updateReader();
     readerDialog.showModal();
   } catch (error) {
     console.error(error);
@@ -254,8 +336,11 @@ document.querySelector("#mobileSearch").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", event => {
-  if (event.key === "/" && !readerDialog.open && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+  const active = document.activeElement;
+  if (event.key === "/" && !readerDialog.open && !["INPUT", "TEXTAREA", "SELECT"].includes(active?.tagName) && !active?.isContentEditable) {
     event.preventDefault();
+    const searchWrap = searchInput.closest(".header-search");
+    if (window.innerWidth <= 640 && searchWrap) searchWrap.classList.add("search-open");
     searchInput.focus();
   }
 });
@@ -273,6 +358,7 @@ bookGrid.addEventListener("click", async event => {
     return;
   }
   const bookId = favoriteButton.dataset.favorite;
+  const previousFavorites = [...state.favorites];
   const favorite = !state.favorites.includes(bookId);
   if (favorite) state.favorites.push(bookId);
   else state.favorites = state.favorites.filter(id => id !== bookId);
@@ -283,6 +369,8 @@ bookGrid.addEventListener("click", async event => {
       body: JSON.stringify({ book_id: bookId, favorite })
     });
   } catch (error) {
+    state.favorites = previousFavorites;
+    renderBooks();
     if (error.message.includes("401")) window.location.href = "/login";
     console.error(error);
   }
@@ -293,7 +381,21 @@ document.querySelector("#continueCard").addEventListener("click", event => {
   if (button) openBook(button.dataset.read);
 });
 
+document.querySelectorAll('a[href="#continueSection"]').forEach(link => {
+  link.addEventListener("click", event => {
+    const section = document.querySelector("#continueSection");
+    if (section && section.hidden) {
+      event.preventDefault();
+      document.querySelector("#library")?.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+
 document.querySelector("#clearFilters").addEventListener("click", () => {
+  if (state.loadFailed) {
+    loadLibrary();
+    return;
+  }
   state.category = "الكل";
   state.query = "";
   searchInput.value = "";
@@ -329,21 +431,17 @@ document.querySelector("#nextChapter").addEventListener("click", () => {
 
 document.querySelector("#fontDown").addEventListener("click", () => {
   state.fontSize = Math.max(16, state.fontSize - 1);
-  updateReader();
+  applyReaderFontSize();
 });
 
 document.querySelector("#fontUp").addEventListener("click", () => {
   state.fontSize = Math.min(26, state.fontSize + 1);
-  updateReader();
+  applyReaderFontSize();
 });
 
 document.querySelector("#readerTheme").addEventListener("click", () => {
   state.readerDark = !state.readerDark;
   document.body.classList.toggle("reader-dark", state.readerDark);
-});
-
-document.querySelector("#themeToggle").addEventListener("click", () => {
-  document.body.classList.toggle("dark");
 });
 
 loadLibrary();

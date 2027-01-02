@@ -261,6 +261,71 @@ def hadith_page():
     return send_from_directory(PUBLIC_DIR, "hadith.html")
 
 
+@app.route("/adhkar")
+def adhkar_page():
+    return send_from_directory(PUBLIC_DIR, "adhkar.html")
+
+
+@app.route("/adhkar-morning")
+def adhkar_morning_page():
+    return send_from_directory(PUBLIC_DIR, "adhkar-morning.html")
+
+
+@app.route("/adhkar-evening")
+def adhkar_evening_page():
+    return send_from_directory(PUBLIC_DIR, "adhkar-evening.html")
+
+
+@app.route("/adhkar-prayer")
+def adhkar_prayer_page():
+    return send_from_directory(PUBLIC_DIR, "adhkar-prayer.html")
+
+
+@app.route("/adhkar-sleep")
+def adhkar_sleep_page():
+    return send_from_directory(PUBLIC_DIR, "adhkar-sleep.html")
+
+
+@app.route("/adhkar-waking")
+def adhkar_waking_page():
+    return send_from_directory(PUBLIC_DIR, "adhkar-waking.html")
+
+
+@app.route("/adhkar-daily")
+def adhkar_daily_page():
+    return send_from_directory(PUBLIC_DIR, "adhkar-daily.html")
+
+
+@app.route("/tasbih")
+def tasbih_page():
+    return send_from_directory(PUBLIC_DIR, "tasbih.html")
+
+
+@app.route("/privacy")
+def privacy_page():
+    return send_from_directory(PUBLIC_DIR, "privacy.html")
+
+
+@app.route("/terms")
+def terms_page():
+    return send_from_directory(PUBLIC_DIR, "terms.html")
+
+
+@app.route("/admin")
+def admin_page():
+    return send_from_directory(PUBLIC_DIR, "admin.html")
+
+
+@app.route("/forgot-password")
+def forgot_password_page():
+    return send_from_directory(PUBLIC_DIR, "forgot-password.html")
+
+
+@app.route("/reset-password")
+def reset_password_page():
+    return send_from_directory(PUBLIC_DIR, "reset-password.html")
+
+
 @app.route("/<path:filename>")
 def static_file(filename):
     if filename == "quran":
@@ -443,10 +508,12 @@ def set_progress():
     if not book_id or not isinstance(chapter_index, int) or chapter_index < 0:
         return jsonify({"error": "Valid book_id and chapter_index are required"}), 400
 
-    connection = db()
-    if connection.execute("SELECT 1 FROM books WHERE id = ?", (book_id,)).fetchone() is None:
-        connection.close()
+    book = next((item for item in load_catalog() if item["id"] == book_id), None)
+    if book is None:
         return jsonify({"error": "Book not found"}), 404
+    if chapter_index >= len(book.get("chapters", [])):
+        return jsonify({"error": "Invalid chapter_index"}), 400
+    connection = db()
     connection.execute(
         """
         INSERT INTO reading_progress (reader_id, book_id, chapter_index)

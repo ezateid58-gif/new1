@@ -48,7 +48,12 @@ function sessionCookie(request, token, maxAge) {
 
 function sameOrigin(request) {
   const origin = request.headers.get("Origin");
-  return !origin || new URL(origin).origin === new URL(request.url).origin;
+  if (!origin) return true;
+  try {
+    return new URL(origin).origin === new URL(request.url).origin;
+  } catch {
+    return false;
+  }
 }
 
 async function readJson(request) {
@@ -218,6 +223,7 @@ function validateBook(data) {
   }
   if (!allowedBookTones.has(data.tone)) return false;
   if (data.label != null && (typeof data.label !== "string" || data.label.length > 80)) return false;
+  if (data.source_url != null && (typeof data.source_url !== "string" || (data.source_url && !data.source_url.startsWith("https://")))) return false;
   if (!Array.isArray(data.chapters) || data.chapters.length < 1 || data.chapters.length > 100) return false;
   let totalTextLength = 0;
   for (const chapter of data.chapters) {
@@ -550,6 +556,9 @@ async function route(request, env) {
 
   if (path === "/api/auth/verify" && method === "GET") {
     const token = url.searchParams.get("token") || "";
+    if (!/^[a-f0-9]{64}$/.test(token)) {
+      return Response.redirect(new URL("/login?verification=expired", url), 303);
+    }
     const verification = await db.prepare(`
       SELECT users.id, users.name
       FROM email_verifications

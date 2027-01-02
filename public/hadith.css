@@ -147,6 +147,7 @@
   font-family: var(--serif);
   font-size: 21px;
   line-height: 2.05;
+  overflow-wrap: anywhere;
 }
 
 .hadith-empty {
@@ -195,6 +196,10 @@
 
 .hadith-credit a {
   color: var(--olive-dark);
+}
+
+body.dark .hadith-search {
+  color: #b4b2a7;
 }
 
 body.dark .collection-tab.active {
