@@ -302,9 +302,25 @@ async function saveProgress(bookId, chapterIndex) {
   }
 }
 
+function syncReaderUrl() {
+  if (!state.currentBook || !Array.isArray(state.currentBook.chapters)) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set("book", state.currentBook.id);
+  url.searchParams.set("chapter", String(state.currentChapter));
+  history.replaceState(null, "", url);
+}
+
+function clearReaderUrl() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("book");
+  url.searchParams.delete("chapter");
+  history.replaceState(null, "", url);
+}
+
 function updateReader({ persist = true } = {}) {
   const book = state.currentBook;
   if (!book || !Array.isArray(book.chapters) || !book.chapters.length) return;
+  syncReaderUrl();
   const chapter = book.chapters[state.currentChapter];
   document.querySelector("#readerBookTitle").textContent = book.title;
   document.querySelector("#readerChapterTitle").textContent = book.author;
@@ -329,17 +345,29 @@ function updateReader({ persist = true } = {}) {
   }
 }
 
-async function openBook(bookId) {
+async function openBook(bookId, chapterIndex = null) {
   try {
     const book = await fetchBookDetail(bookId);
     if (!Array.isArray(book.chapters) || !book.chapters.length) return;
     state.currentBook = book;
-    state.currentChapter = Math.min(Math.max(state.progress[bookId] || 0, 0), book.chapters.length - 1);
+    if (Number.isInteger(chapterIndex)) {
+      state.currentChapter = Math.min(Math.max(chapterIndex, 0), book.chapters.length - 1);
+    } else {
+      state.currentChapter = Math.min(Math.max(state.progress[bookId] || 0, 0), book.chapters.length - 1);
+    }
     updateReader();
     readerDialog.showModal();
   } catch (error) {
     console.error(error);
   }
+}
+
+function restoreReaderFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const bookId = params.get("book");
+  if (!bookId) return;
+  const chapter = Number(params.get("chapter"));
+  openBook(bookId, Number.isFinite(chapter) ? chapter : 0);
 }
 
 document.querySelector("#categories").addEventListener("click", event => {
@@ -418,7 +446,9 @@ document.querySelectorAll('a[href="#continueSection"]').forEach(link => {
 
 document.querySelector("#clearFilters").addEventListener("click", () => {
   if (state.loadFailed) {
-    loadLibrary();
+loadLibrary().then(() => {
+  restoreReaderFromUrl();
+});
     return;
   }
   state.category = "الكل";
@@ -428,9 +458,16 @@ document.querySelector("#clearFilters").addEventListener("click", () => {
   renderBooks();
 });
 
-document.querySelector("#closeReader").addEventListener("click", () => readerDialog.close());
+function closeReader() {
+  readerDialog.close();
+}
+
+document.querySelector("#closeReader").addEventListener("click", closeReader);
 readerDialog.addEventListener("click", event => {
-  if (event.target === readerDialog) readerDialog.close();
+  if (event.target === readerDialog) closeReader();
+});
+readerDialog.addEventListener("close", () => {
+  clearReaderUrl();
 });
 
 document.querySelector("#chapterList").addEventListener("click", event => {
